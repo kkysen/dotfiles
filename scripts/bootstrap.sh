@@ -46,6 +46,10 @@ apt_packages=(
     # Without both, a `cargo install`/`cargo binstall` source build
     # fails at the `-sys` crate's build script rather than at compile time.
     libssl-dev
+    # `perf`, for profiling (cache misses, cycles, ...).
+    # Not `linux-tools-generic`: on Ubuntu 26.04 `perf` is its own package,
+    # one build for any kernel, so it runs under WSL's Microsoft kernel too.
+    linux-perf
     "lld-$llvm_version"
     "lldb-$llvm_version"
     "llvm-$llvm_version"

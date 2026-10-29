@@ -70,6 +70,7 @@ commands=(
     node
     npm
     path
+    perf
     pdfimages
     pdftotext
     pkg-config
