@@ -94,3 +94,12 @@ so large files there eat the memory WSL itself needs.
 Filling it once crashed the whole WSL service and every terminal.
 Put large outputs on disk instead, e.g. a gitignored directory in the repo like `target/` or `.cache/`.
 Also avoid accumulating huge results in memory; stream them or keep only what's needed.
+
+## Memory limit
+
+All Claude sessions together are capped at 8 GiB of memory, plus 1 GiB of swap,
+by the `claude.slice` cgroup, added because runs here kept crashing WSL.
+Before anything heavy (routing, big builds, a JVM, many parallel workers),
+check how much is left in `/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/claude.slice/`
+(`memory.max` minus `memory.current`),
+and cap the job to fit it (e.g. `-Xmx`, fewer threads), never exceeding it.
