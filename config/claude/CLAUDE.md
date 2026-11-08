@@ -76,6 +76,12 @@ also keeps diffs minimal when a single variable is added, removed, or changed.
 When running commands to find/search things,
 use `rg` instead of `grep`, and `fd` instead of `find`.
 
+Never stop processes with `pkill`, `pkill -f`, or `pgrep ... | xargs kill`.
+List candidates with `pgrep -a`, check each one, then `kill` exact PIDs.
+For your own background jobs, use the harness's task-stop tool instead.
+`pkill -f` matches its own shell's command line, which has killed the running job itself, twice,
+and a name-based kill of `rclone` would also have killed an unrelated `rclone mount`.
+
 ## Git
 
 Never run `git push` (or push a new branch/tag) unless the user
