@@ -58,7 +58,7 @@
       "effortLevel": "low"
     }
   },
-  "advisorModel": "opus",
+  "advisorModel": "fable",
   "theme": "auto",
   "preferredNotifChannel": "auto",
   "remoteControlAtStartup": true,
