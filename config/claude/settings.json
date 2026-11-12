@@ -33,6 +33,16 @@
           }
         ]
       }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/notify-windows.sh"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
@@ -52,7 +62,7 @@
   "theme": "auto",
   "preferredNotifChannel": "auto",
   "remoteControlAtStartup": true,
-  "inputNeededNotifEnabled": false,
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "autoMode": {
     "environment": [
