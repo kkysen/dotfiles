@@ -60,6 +60,9 @@ apt_packages=(
     # it needs SoX's PulseAudio backend to reach WSLg's audio server.
     sox
     libsox-fmt-pulse
+    # Not in `mise`'s registry, and upstream only releases source tarballs,
+    # so `apt`'s prebuilt package is the fastest way to get it.
+    tig
     tree
     unzip
     xdg-utils
