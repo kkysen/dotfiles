@@ -237,9 +237,12 @@ if [ -z "${CI:-}" ]; then
     set -x
     atuin login --username khyber
     atuin import auto
-    # These hooks atomically edit files that are symlinked, thus breaking the symlinks.
-    # But if ran as part of `. install.sh`, then `link.sh` should re-fix them.
-    atuin hook install claude-code
+    # Not `atuin hook install claude-code`:
+    # its hooks are already in the tracked `config/claude/settings.json`,
+    # and installing them rewrites the command to the absolute path
+    # of the current `atuin` version, which breaks once `mise` upgrades it.
+    # This hook atomically edits a file that is symlinked, thus breaking the symlink.
+    # But if ran as part of `. install.sh`, then `link.sh` should re-fix it.
     atuin hook install codex
     set +x
 fi
