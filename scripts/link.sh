@@ -107,6 +107,17 @@ for compiler in "${compilers[@]}"; do
     fi
 done
 
+# Under WSL, let apps set Windows Terminal tab titles in WSL profiles
+# (see `scripts/allow_windows_terminal_app_titles.py`).
+if [ -n "${WSL_DISTRO_NAME:-}" ] && windows_local_app_data="$(cd /mnt/c && cmd.exe /c 'echo %LOCALAPPDATA%' 2>/dev/null | tr -d '\r')"; then
+    local_app_data="$(wslpath "$windows_local_app_data")"
+    for settings in "$local_app_data"/Packages/Microsoft.WindowsTerminal*_8wekyb3d8bbwe/LocalState/settings.json; do
+        if [ -f "$settings" ]; then
+            "$DOTFILES_DIR/scripts/allow_windows_terminal_app_titles.py" "$settings" "$local_app_data/Microsoft/Windows Terminal/Fragments/Microsoft.WSL"
+        fi
+    done
+fi
+
 if [ -d "$BACKUP_DIR" ]; then
     echo
     echo "Pre-existing files backed up under $BACKUP_DIR"
