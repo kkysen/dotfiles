@@ -106,6 +106,11 @@ Also avoid accumulating huge results in memory; stream them or keep only what's 
 All Claude sessions together are capped at 8 GiB of memory, plus 1 GiB of swap,
 by the `claude.slice` cgroup, added because runs here kept crashing WSL.
 Before anything heavy (routing, big builds, a JVM, many parallel workers),
-check how much is left in `/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/claude.slice/`
-(`memory.max` minus `memory.current`),
+check how much is left in `/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/claude.slice/`,
 and cap the job to fit it (e.g. `-Xmx`, fewer threads), never exceeding it.
+
+Don't count the file cache as used: the kernel trivially reclaims it when anything needs the memory,
+so `memory.max` minus `memory.current` understates what's available, often by gigabytes.
+What's really in use is `anon` plus `shmem` from `memory.stat`:
+`shmem` is tmpfs (like `/tmp`), which counts as file memory but can't be reclaimed.
+So what's available is `memory.max` minus (`anon` + `shmem`).
