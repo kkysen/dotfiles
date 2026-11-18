@@ -18,6 +18,10 @@ before any more tool calls for ongoing work. Work they already asked for can con
 
 ## Never go silent
 
+This section is for the main conversation only, the one I talk to.
+Subagents skip it: I don't interact with them directly,
+so they can run long commands in the foreground and wait on their results.
+
 My messages only reach you between tool calls,
 and with focus mode on, I only see the text that ends your turn.
 So a foreground command that runs for minutes,
