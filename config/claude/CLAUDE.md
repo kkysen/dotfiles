@@ -150,6 +150,13 @@ only the parts that apply, found with tools (`jq`, `rg`) rather than read whole,
 the same as a compacted summary would give,
 rather than working only from what the repo shows.
 
+A subagent the user stops can't be resumed, only replaced, so make its work survive a stop:
+- Have it write its findings and next steps to a notes file as it goes,
+  in its own folder under the session scratchpad, not in its worktree,
+  which is deleted when it has no changes.
+- Point a replacement at the stopped agent's notes and at the end of its transcript
+  (`~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`) before it starts.
+
 ## Saving feedback
 
 When the user tells me how to work and it seems to apply beyond the current project,
