@@ -25,9 +25,13 @@ or a long chain of tool calls in one turn, leaves me unanswered the whole time,
 however urgent my messages get. That's what makes you look dead.
 Being busy with a long command is never a reason not to answer.
 
-- Run anything that might take over about 30 seconds
-  (commits with test hooks, routing, report regeneration, builds, test suites)
-  with `run_in_background`, never in the foreground.
+- Treat the conversation like a browser's main thread: never block it.
+  Only near-instant work runs in the foreground
+  (`git status`, `rg`, reading a file, a small edit).
+  Everything else runs with `run_in_background`,
+  anything that could take more than a few seconds:
+  commits with test hooks, tests, builds, routing, report regeneration,
+  downloads and other network fetches.
 - Never block waiting on a background job:
   no `tail --pid`, `timeout N ...`, `wait`, or polling loops in the foreground.
   End the turn with where things stand instead;
