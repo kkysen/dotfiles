@@ -156,6 +156,9 @@ A subagent the user stops can't be resumed, only replaced, so make its work surv
   which is deleted when it has no changes.
 - Have it commit partial edits to its own worktree branch (never `main`),
   to be rewritten into the real commits before they land.
+  Those commits on other worktrees may skip the very long, CPU-heavy end-to-end test hooks
+  (with `pre-commit`, `SKIP=<hook ids>`), which then run when the change is committed on `main`;
+  every other hook still runs, including the build, unit tests and lints (e.g. `cargo`'s).
 - Point a replacement at the stopped agent's notes and at the end of its transcript
   (`~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`) before it starts.
 
