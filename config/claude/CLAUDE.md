@@ -82,6 +82,22 @@ For your own background jobs, use the harness's task-stop tool instead.
 `pkill -f` matches its own shell's command line, which has killed the running job itself, twice,
 and a name-based kill of `rclone` would also have killed an unrelated `rclone mount`.
 
+## Permanent actions
+
+Never decide a detail of something permanent or hard to undo
+that the user hasn't decided themselves.
+Before creating anything on an external service that can't be cleanly deleted
+or renamed afterwards (an organization, account, team, or a project whose name is fixed),
+list every value in the request the user didn't give or approve
+(names, team domains, display names, visibility, regions, settings),
+propose each one, and wait for an explicit yes.
+If a value fails, e.g. a name is already taken, stop and report it.
+Don't try alternatives on my own: an alternative is a new decision too.
+
+This was once broken by creating a Cloudflare Zero Trust organization
+under a team name the user never chose, after the proposed one turned out to be taken.
+The organization can't be deleted, only renamed. That is a serious breach of trust.
+
 ## Git
 
 Never run `git push` (or push a new branch/tag) unless the user
