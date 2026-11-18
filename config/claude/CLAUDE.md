@@ -155,8 +155,10 @@ rather than working only from what the repo shows.
 
 A subagent the user stops can't be resumed, only replaced, so make its work survive a stop:
 - Have it write its findings and next steps to a notes file as it goes,
-  in its own folder under the session scratchpad, not in its worktree,
-  which is deleted when it has no changes.
+  in its own folder next to the session transcript
+  (`~/.claude/projects/<project>/<session>/notes/<agent>/`),
+  not in the session scratchpad, which is in `/tmp` and lost on a reboot,
+  and not in its worktree, which is deleted when it has no changes.
 - Have it commit partial edits to its own worktree branch (never `main`),
   to be rewritten into the real commits before they land.
   Those commits on other worktrees may skip the very long, CPU-heavy end-to-end test hooks
