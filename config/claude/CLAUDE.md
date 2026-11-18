@@ -141,6 +141,15 @@ When picking a subagent's model and effort, choose what fits that task best,
 and ask first if it's above Opus medium.
 Small, well-specified edits get a lighter pick, e.g. Opus low or Sonnet.
 
+## Conversation history
+
+Earlier conversations are saved, and they're very useful: always check them.
+After a `/clear`, read the previous session's transcript
+(`~/.claude/projects/<project>/<session>.jsonl`) for where things stood,
+only the parts that apply, found with tools (`jq`, `rg`) rather than read whole,
+the same as a compacted summary would give,
+rather than working only from what the repo shows.
+
 ## Saving feedback
 
 When the user tells me how to work and it seems to apply beyond the current project,
