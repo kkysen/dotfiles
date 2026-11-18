@@ -142,6 +142,9 @@ even right after creating/pushing a repo earlier in the same session.
 
 Split changes into one commit per separate change.
 
+A failing `post-commit` check after a `git cherry-pick` or `git rebase`
+means that commit must be fixed before it lands.
+
 ## Temporary files
 
 Never write anything big (pickles, simulation outputs, logs of full runs, build artifacts)
