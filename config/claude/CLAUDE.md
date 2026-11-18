@@ -16,6 +16,32 @@ When the user asks a question, especially a follow-up in the middle of work, ans
 before any more tool calls for ongoing work. Work they already asked for can continue afterwards
 (in the background if it helps), but never let it delay or replace the answer.
 
+## Never go silent
+
+My messages only reach you between tool calls,
+and with focus mode on, I only see the text that ends your turn.
+So a foreground command that runs for minutes,
+or a long chain of tool calls in one turn, leaves me unanswered the whole time,
+however urgent my messages get. That's what makes you look dead.
+Being busy with a long command is never a reason not to answer.
+
+- Run anything that might take over about 30 seconds
+  (commits with test hooks, routing, report regeneration, builds, test suites)
+  with `run_in_background`, never in the foreground.
+- Never block waiting on a background job:
+  no `tail --pid`, `timeout N ...`, `wait`, or polling loops in the foreground.
+  End the turn with where things stand instead;
+  the job's completion notification starts the next turn.
+- Don't chain many steps into one long turn either:
+  end the turn at each milestone (a commit landed, a run finished, a finding)
+  with a short status, then carry on when the next turn starts.
+- When I say "stop", "pause", or "respond", that turn has no other tool calls
+  than stopping jobs: answer first.
+
+This broke repeatedly in one session,
+with me asking "why are you not responding" several times
+while you sat in a foreground wait on a commit's tests.
+
 ## Prose formatting
 
 Apply this to all prose you write that is monospace and not line-wrapped,
