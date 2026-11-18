@@ -114,7 +114,8 @@ Never write anything big (pickles, simulation outputs, logs of full runs, build 
 to `/tmp` or the session scratchpad: on this WSL machine `/tmp` is tmpfs, backed by RAM,
 so large files there eat the memory WSL itself needs.
 Filling it once crashed the whole WSL service and every terminal.
-Put large outputs on disk instead, e.g. a gitignored directory in the repo like `target/` or `.cache/`.
+Put large outputs on disk instead, e.g. a gitignored directory in the repo like `.cache/`.
+Never `target/`, which is only for Cargo's Rust build artifacts.
 Also avoid accumulating huge results in memory; stream them or keep only what's needed.
 
 ## Memory limit
