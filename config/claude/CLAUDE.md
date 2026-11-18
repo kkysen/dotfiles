@@ -124,3 +124,8 @@ that comes from the task at hand, one I could state if asked.
 When picking a subagent's model and effort, choose what fits that task best,
 and ask first if it's above Opus medium.
 Small, well-specified edits get a lighter pick, e.g. Opus low or Sonnet.
+
+## Saving feedback
+
+When the user tells me how to work and it seems to apply beyond the current project,
+suggest adding it to `~/.claude/CLAUDE.md` instead of only saving a project memory.
