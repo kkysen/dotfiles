@@ -52,6 +52,16 @@ so `dispatch.sh` runs the repo's own hook of the same name itself, if there is o
 so `home/functions.sh` wraps it to hide that setting from it;
 it installs into `.git/hooks` either way.
 
+In repos with a `.pre-commit-config.yaml`, `dispatch.sh` also checks commits
+that skipped the `pre-commit` hook: git runs it only for `git commit`,
+not for the commits `git cherry-pick` and `git rebase` make, which run only `post-commit`.
+So `post-commit` runs the `pre-commit`-stage hooks on just the new commit,
+unless the `pre-commit` hook already passed that exact tree, as on a normal `git commit`,
+or it was a `git commit --no-verify`.
+It can't stop the commit, but it says which one failed (hash and subject) and shows why.
+A rebase can't be given `--no-verify`, so `SKIP_POST_COMMIT_CHECK=1` skips the check instead;
+`SKIP=<hook ids>` skips individual hooks, as for `pre-commit` itself.
+
 ## CI
 
 - `.github/workflows/install-test.yml` runs `install.sh` end to end

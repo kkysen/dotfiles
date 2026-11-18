@@ -15,6 +15,10 @@
 #   and index write (hundreds of times in a 30-commit rebase), and even a do-nothing hook
 #   costs a few milliseconds each time, which made such a rebase take seconds, not milliseconds.
 # * `fsmonitor-watchman`, which git never looks up here: `core.fsmonitor` names its path.
+#
+# On top of that, in repos with a `.pre-commit-config.yaml`,
+# `post-commit` runs its `pre-commit`-stage hooks on each new commit
+# that the `pre-commit` hook didn't already pass, see `check_commit` below.
 set -euo pipefail
 
 # Most hooks do nothing but find the repo's own,
@@ -70,4 +74,167 @@ run_repo_hook() {
     fi
 }
 
-run_repo_hook "$@"
+# Where the `pre-commit` hook records the tree it last passed, for `post-commit` to skip it.
+# Under the git dir, per worktree.
+passed_tree_file() {
+    git rev-parse --git-path pre-commit-passed-tree
+}
+
+say() {
+    echo "post-commit: $*" >&2
+}
+
+# Whether the `git commit` that ran this hook was given `--no-verify` (or `-n`),
+# read from its command line, since git doesn't tell hooks.
+# Only for a `git commit` (or an alias for one) that the user ran:
+# not for the ones `git rebase` and `git cherry-pick` run themselves for some picks,
+# always with `-n` (and with `$GIT_REFLOG_ACTION` set),
+# nor for their own picks, where `-n` and `--no-verify` mean something else.
+no_verify_requested() {
+    local args
+    local arg
+    local sub=
+    local alias
+    local skip_next=false
+    local no_verify=false
+    local i
+    local c
+    if [ -n "${GIT_REFLOG_ACTION:-}" ] || ! [ -r "/proc/$PPID/cmdline" ]; then
+        return 1
+    fi
+    mapfile -d '' args <"/proc/$PPID/cmdline"
+    for arg in "${args[@]:1}"; do
+        if "$skip_next"; then
+            skip_next=false
+            continue
+        fi
+        if [ -z "$sub" ]; then
+            # `git`'s own options, before the subcommand.
+            case "$arg" in
+                -c | -C | --git-dir | --work-tree | --namespace) skip_next=true ;;
+                -*) ;;
+                *) sub="$arg" ;;
+            esac
+            continue
+        fi
+        case "$arg" in
+            --) break ;;
+            --no-verify) no_verify=true ;;
+            --verify) no_verify=false ;;
+            --message | --file | --author | --date | --reuse-message | --reedit-message | --fixup | --squash | --template | --cleanup | --trailer | --pathspec-from-file) skip_next=true ;;
+            --*) ;;
+            -?*)
+                # A cluster of short options, like `-anm`.
+                # After one that takes a value, the rest of it is that value,
+                # or the next argument is, if it's the last letter.
+                for ((i = 1; i < ${#arg}; i++)); do
+                    c="${arg:i:1}"
+                    case "$c" in
+                        n) no_verify=true ;;
+                        [mFCct])
+                            if [ "$i" -eq $((${#arg} - 1)) ]; then
+                                skip_next=true
+                            fi
+                            break
+                            ;;
+                        # Values only when attached, like `-uno`.
+                        [uS]) break ;;
+                    esac
+                done
+                ;;
+        esac
+    done
+    if [ "$sub" != commit ]; then
+        alias="$(git config --get "alias.$sub" || true)"
+        if [ "${alias%% *}" != commit ]; then
+            return 1
+        fi
+    fi
+    "$no_verify"
+}
+
+# Runs the repo's `pre-commit`-stage hooks on just the new commit, `HEAD`,
+# since git runs the `pre-commit` hook only for `git commit`:
+# not for the commits `git cherry-pick` and `git rebase` make,
+# which run only `post-commit`.
+# It doesn't block anything (git ignores `post-commit`'s status),
+# it just says loudly which commit failed, and returns nonzero.
+#
+# Skipped when:
+# * there's no `.pre-commit-config.yaml`.
+# * `$SKIP_POST_COMMIT_CHECK` is set to anything non-empty,
+#   since a rebase pick can't be given `--no-verify`.
+#   `$SKIP` still skips individual hooks by id, as for `pre-commit` itself.
+# * the `pre-commit` hook already passed this exact tree, as on a normal `git commit`.
+# * it's a `git commit --no-verify`.
+check_commit() {
+    local tree
+    local passed_tree
+    local commit
+    local from
+    local was_clean=false
+    local fixes
+    local status=0
+    if [ -n "${SKIP_POST_COMMIT_CHECK:-}" ] || ! [ -f .pre-commit-config.yaml ]; then
+        return 0
+    fi
+    tree="$(git rev-parse 'HEAD^{tree}')"
+    passed_tree="$(cat "$(passed_tree_file)" 2>/dev/null || true)"
+    if [ "$tree" = "$passed_tree" ] || no_verify_requested; then
+        return 0
+    fi
+
+    commit="$(git log -1 --format='%h %s' HEAD)"
+    if ! command -v pre-commit >/dev/null; then
+        say "can't check $commit: \`pre-commit\` isn't on \$PATH"
+        return 1
+    fi
+    if git rev-parse --quiet --verify 'HEAD~' >/dev/null; then
+        from="$(git rev-parse 'HEAD~')"
+    else
+        # A root commit: diff against the empty tree.
+        from="$(git hash-object -t tree /dev/null)"
+    fi
+    if git diff --quiet && git diff --cached --quiet; then
+        was_clean=true
+    fi
+
+    say "checking $commit"
+    pre-commit run --hook-stage pre-commit --from-ref "$from" --to-ref "$(git rev-parse HEAD)" || status=$?
+    if [ "$status" -eq 0 ]; then
+        return 0
+    fi
+
+    # Don't leave a fixer's changes in the work tree, where they'd stop the rest of a rebase.
+    # Save them instead, but only if the work tree was clean before,
+    # so they can't be mixed up with changes of the user's own.
+    if "$was_clean" && ! git diff --quiet; then
+        fixes="$(git rev-parse --git-path post-commit-fixes.patch)"
+        git diff --binary >"$fixes"
+        git checkout --quiet -- :/
+        say "undid the hooks' changes to the work tree; \`git apply $fixes\` to get them back"
+    fi
+    say "FAILED on $commit (exit status $status)"
+    say "fix that commit before it lands, e.g. with \`git commit --amend\` or \`git rebase -i\`"
+    return "$status"
+}
+
+case "$name" in
+    pre-commit)
+        run_repo_hook "$@"
+        # Only `pre-commit`'s own hook script runs the `pre-commit`-stage hooks
+        # that `post-commit` would otherwise run again.
+        if [ -n "$hook" ] && grep -q 'File generated by pre-commit' "$hook"; then
+            git write-tree >"$(passed_tree_file)"
+        fi
+        ;;
+    post-commit)
+        status=0
+        run_repo_hook "$@" || status=$?
+        check_commit || status=$?
+        exit "$status"
+        ;;
+    *)
+        run_repo_hook "$@"
+        ;;
+esac
