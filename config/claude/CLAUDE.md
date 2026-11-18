@@ -154,6 +154,8 @@ A subagent the user stops can't be resumed, only replaced, so make its work surv
 - Have it write its findings and next steps to a notes file as it goes,
   in its own folder under the session scratchpad, not in its worktree,
   which is deleted when it has no changes.
+- Have it commit partial edits to its own worktree branch (never `main`),
+  to be rewritten into the real commits before they land.
 - Point a replacement at the stopped agent's notes and at the end of its transcript
   (`~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`) before it starts.
 
