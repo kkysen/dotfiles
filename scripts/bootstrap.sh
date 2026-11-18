@@ -164,9 +164,11 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # Wire up `.pre-commit-config.yaml`'s git hook for this checkout.
 # Idempotent, so safe to re-run on every `bootstrap.sh` invocation.
+# Hides `core.hooksPath` from it the same way `home/functions.sh`'s `pre-commit` does,
+# which `link.sh` hasn't linked into place yet, though an earlier run may have linked `~/.gitconfig`.
 set -x
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-(cd "$DOTFILES_DIR" && pre-commit install)
+(cd "$DOTFILES_DIR" && GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0='' pre-commit install)
 set +x
 
 # Latest Python, via `uv` (not `mise`, which only manages `uv` itself here).

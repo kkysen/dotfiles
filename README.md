@@ -41,6 +41,17 @@ this has to be activated locally on every checkout;
 `scripts/bootstrap.sh` does that automatically via `pre-commit install`,
 so a fresh clone gets it for free once `install.sh` has run.
 
+## Global git hooks
+
+`home/gitconfig` sets `core.hooksPath` to `~/.config/git/hooks`,
+which `scripts/link.sh` links to `config/git/hooks/`,
+so every hook of every repo (but a few, listed in it) runs `config/git/hooks/dispatch.sh`.
+That stops git from looking in a repo's own `.git/hooks`,
+so `dispatch.sh` runs the repo's own hook of the same name itself, if there is one.
+`pre-commit install` refuses to run while `core.hooksPath` is set,
+so `home/functions.sh` wraps it to hide that setting from it;
+it installs into `.git/hooks` either way.
+
 ## CI
 
 - `.github/workflows/install-test.yml` runs `install.sh` end to end

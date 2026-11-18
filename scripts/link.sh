@@ -50,6 +50,7 @@ link home/profile.sh .bash_profile
 link home/profile.sh .bash_login
 link home/bashrc.sh .bashrc
 link home/gitconfig .gitconfig
+link config/git/hooks .config/git/hooks
 link config/claude/settings.json .claude/settings.json
 link config/claude/CLAUDE.md .claude/CLAUDE.md
 link config/claude/statusline-command.sh .claude/statusline-command.sh

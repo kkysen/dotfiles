@@ -20,6 +20,9 @@
 [core]
 	editor = nano
 	pager = delta
+	# Every hook goes through `config/git/hooks/dispatch.sh`,
+	# which still runs each repo's own `.git/hooks`.
+	hooksPath = ~/.config/git/hooks
 
 [interactive]
 	diffFilter = delta --color-only

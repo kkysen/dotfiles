@@ -36,3 +36,20 @@ claude() {
 }
 
 export -f claude
+
+# `pre-commit install` refuses to run while `core.hooksPath` is set,
+# as `home/gitconfig` sets it for every repo,
+# even though it always installs into the repo's own `.git/hooks`,
+# which `config/git/hooks/dispatch.sh` still runs.
+# So hide `core.hooksPath` from it, for `install` only,
+# by appending an empty value (which it takes as unset) through `$GIT_CONFIG_COUNT`.
+pre-commit() {
+    if [ "${1:-}" = install ]; then
+        local count="${GIT_CONFIG_COUNT:-0}"
+        env "GIT_CONFIG_COUNT=$((count + 1))" "GIT_CONFIG_KEY_$count=core.hooksPath" "GIT_CONFIG_VALUE_$count=" pre-commit "$@"
+    else
+        command pre-commit "$@"
+    fi
+}
+
+export -f pre-commit
