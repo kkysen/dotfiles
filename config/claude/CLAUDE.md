@@ -167,6 +167,13 @@ A subagent the user stops can't be resumed, only replaced, so make its work surv
 - Point a replacement at the stopped agent's notes and at the end of its transcript
   (`~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`) before it starts.
 
+## Files to look at
+
+When giving me an image or other file to open, give it as a `file:` URL.
+Only on WSL (where `$WSL_DISTRO_NAME` is set), make it one the Windows browser opens directly,
+`file://wsl.localhost/<distro>/<absolute path>` (the distro is `$WSL_DISTRO_NAME`, e.g. `Ubuntu`);
+elsewhere, a plain `file://<absolute path>`.
+
 ## Saving feedback
 
 When the user tells me how to work and it seems to apply beyond the current project,
