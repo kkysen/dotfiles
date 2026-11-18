@@ -29,8 +29,10 @@ export -f ls
 # Run Claude Code, and everything it starts, inside `claude.slice`,
 # so they all share one memory cap (`~/.config/systemd/user/claude.slice`)
 # and the kernel kills the biggest job instead of WSL running out of memory.
+# `OOMPolicy=continue` keeps Claude Code running when that job is killed:
+# a scope's default, `stop`, would stop the whole scope, Claude Code with it.
 claude() {
-    systemd-run --user --scope --quiet --collect --slice=claude.slice claude "$@"
+    systemd-run --user --scope --quiet --collect --slice=claude.slice -p OOMPolicy=continue claude "$@"
 }
 
 export -f claude
