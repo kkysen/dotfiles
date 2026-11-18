@@ -44,6 +44,16 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/question-first.sh"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
