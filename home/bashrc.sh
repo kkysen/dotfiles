@@ -57,9 +57,9 @@ fi
 # Fallback prompt, used if `starship` isn't installed
 PS1='\u@\h:\w\$ '
 
-# On WSL, open links in Chrome on the Windows side.
+# On WSL, open links in the Windows default browser (Chrome); see `config/wsl-browser.sh`.
 if [ -n "${WSL_DISTRO_NAME:-}" ]; then
-    export BROWSER='cmd.exe /c start chrome'
+    export BROWSER="$HOME/.local/bin/wsl-browser"
 fi
 
 export WIN_HOME=/mnt/c/Users/kkyse
