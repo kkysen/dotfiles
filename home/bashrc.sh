@@ -59,7 +59,7 @@ PS1='\u@\h:\w\$ '
 
 # On WSL, open links in the Windows default browser (Chrome); see `config/wsl-browser.sh`.
 if [ -n "${WSL_DISTRO_NAME:-}" ]; then
-    export BROWSER="$HOME/.local/bin/wsl-browser"
+    export BROWSER=wsl-browser
 fi
 
 export WIN_HOME=/mnt/c/Users/kkyse
