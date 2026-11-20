@@ -211,6 +211,12 @@ Only on WSL (where `$WSL_DISTRO_NAME` is set), make it one the Windows browser o
 `file://wsl.localhost/<distro>/<absolute path>` (the distro is `$WSL_DISTRO_NAME`, e.g. `Ubuntu`);
 elsewhere, a plain `file://<absolute path>`.
 
+## Links to pages
+
+When pointing me to a web page (account settings, backups, storage),
+give its final direct URL, not click-through steps like "open X, then Y, then Z".
+Add steps only for what to do once on that page.
+
 ## Saving feedback
 
 When the user tells me how to work and it seems to apply beyond the current project,
