@@ -111,11 +111,12 @@ check() {
     local cmd
     local not_found
     # shellcheck disable=SC2016 # intentional: this expands inside the spawned `bash`, not here.
+    # A login shell can print other stdout (Ubuntu's MOTD), so only lines with this marker count.
     not_found="$(env -i HOME="$HOME" TERM="${TERM:-dumb}" bash "$flag" '
         for cmd in "$@"; do
-            command -v "$cmd" >/dev/null 2>&1 || echo "$cmd"
+            command -v "$cmd" >/dev/null 2>&1 || echo "verify-missing: $cmd"
         done
-    ' bash "${commands[@]}" 2>/dev/null)"
+    ' bash "${commands[@]}" 2>/dev/null | sed -n 's/^verify-missing: //p')"
     if [ -n "$not_found" ]; then
         while IFS= read -r cmd; do
             echo "missing in $label: $cmd" >&2
