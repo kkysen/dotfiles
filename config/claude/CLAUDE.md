@@ -189,6 +189,8 @@ Small, well-specified edits get a lighter pick, e.g. Opus low or Sonnet.
 An Opus or Fable subagent keeps the parts that need judgment,
 and hands mechanical, fully specified substeps back as specs for a lighter model,
 unless finishing them is cheaper than writing the spec.
+When the split is clear before starting, the main session makes it,
+giving each part its own agent.
 
 ## Conversation history
 
