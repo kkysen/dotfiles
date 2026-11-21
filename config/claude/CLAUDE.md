@@ -171,6 +171,12 @@ What's really in use is `anon` plus `shmem` from `memory.stat`:
 `shmem` is tmpfs (like `/tmp`), which counts as file memory but can't be reclaimed.
 So what's available is `memory.max` minus (`anon` + `shmem`).
 
+## Never guess
+
+Never guess about anything, unless I tell you to.
+If you don't know something, check it.
+If checking can't settle it, ask me.
+
 ## Choices
 
 Never do anything out of habit.
