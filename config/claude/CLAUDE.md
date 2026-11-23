@@ -206,10 +206,11 @@ A subagent the user stops can't be resumed, only replaced, so make its work surv
   in its own folder next to the session transcript
   (`~/.claude/projects/<project>/<session>/notes/<agent>/`),
   not in the session scratchpad, which is in `/tmp` and lost on a reboot,
-  and not in its worktree, which is deleted when it has no changes.
-- Have it commit partial edits to its own worktree branch (never `main`),
+  and not in a worktree, which is deleted when it has no changes.
+- If it commits to a branch of its own (never `main`),
+  have it commit partial edits there as it goes,
   to be rewritten into the real commits before they land.
-  Those commits on other worktrees may skip the very long, CPU-heavy end-to-end test hooks
+  Those commits on other branches may skip the very long, CPU-heavy end-to-end test hooks
   (with `pre-commit`, `SKIP=<hook ids>`), which then run when the change is committed on `main`;
   every other hook still runs, including the build, unit tests and lints (e.g. `cargo`'s).
 - Point a replacement at the stopped agent's notes and at the end of its transcript
