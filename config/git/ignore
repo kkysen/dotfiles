@@ -1,0 +1,9 @@
+**/.claude/.cc-writes/
+
+**/.claude/settings.local.json
+
+.vscode/
+.idea/
+.DS_Store
+
+.scratch/
