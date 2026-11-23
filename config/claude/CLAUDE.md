@@ -145,6 +145,12 @@ Split changes into one commit per separate change.
 A failing `post-commit` check after a `git cherry-pick` or `git rebase`
 means that commit must be fixed before it lands.
 
+A rebase isn't done when the commits apply cleanly.
+Part of rebasing is updating whatever the branch, on its new base, makes untrue:
+docs describing how things stand, plans, `README.md`, comments, docstrings.
+Check them against the rebased branch as their own step before pushing,
+and fix each stale line in the commit that makes it stale.
+
 ## Temporary files
 
 Never write anything big (pickles, simulation outputs, logs of full runs, build artifacts)
