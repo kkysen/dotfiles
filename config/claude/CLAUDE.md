@@ -216,6 +216,19 @@ A subagent the user stops can't be resumed, only replaced, so make its work surv
 - Point a replacement at the stopped agent's notes and at the end of its transcript
   (`~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`) before it starts.
 
+## Worktrees
+
+Subagents are good; a worktree for one is a separate choice.
+Use a worktree only when the work needs one,
+e.g. a subagent editing files while other work goes on in my checkout,
+never by default.
+Never `cd` into a worktree: use `git -C <path>` and absolute paths.
+Remove a worktree once its branch is committed,
+since git refuses to move a branch that's checked out in another worktree.
+Whether a worktree was used should be mostly invisible to me:
+the branches, commits and PRs come out the same as if the work were done in my checkout,
+with no branch names I didn't ask for.
+
 ## Files to look at
 
 When giving me an image or other file to open, give it as a `file:` URL.
