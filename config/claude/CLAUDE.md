@@ -190,8 +190,8 @@ Every choice (model, effort, tool, approach, scope, wording) needs a reason
 that comes from the task at hand, one I could state if asked.
 
 When picking a subagent's model and effort, choose what fits that task best.
-Opus low is the default, and fine for most anything.
-Above Opus low needs a reason specific to that task, stated when starting it,
+There is no default model or effort: determine the right one for each task,
+and state the reason, specific to that task, when starting it,
 never the previous agent's pick reused because the task looks similar.
 Above Opus medium, ask first.
 Small, well-specified edits can go lighter still, e.g. Sonnet.
