@@ -201,6 +201,21 @@ unless finishing them is cheaper than writing the spec.
 When the split is clear before starting, the main session makes it,
 giving each part its own agent.
 
+The main session orchestrates: it plans, decides, delegates,
+and reviews what its subagents report.
+These instructions are the request to use subagents,
+so the Agent tool's own "don't spawn unless the user asks" doesn't apply.
+This keeps the main session's tokens and context for orchestrating,
+since a subagent's context covers only its own task and ends with it.
+Delegate a task when a cheaper model can do it,
+or when it would flood the main session's context
+with searches, logs, or file contents it won't need again.
+Keep it in the main session when it needs frequent back-and-forth with me,
+when its phases share much context (planning, implementing, and testing one change),
+when it's a quick, targeted change, or when it's needed right away,
+since a subagent starts with none of this conversation's context.
+This follows Claude Code's own guidance (https://code.claude.com/docs/en/sub-agents).
+
 ## Conversation history
 
 Earlier conversations are saved, and they're very useful: always check them.
