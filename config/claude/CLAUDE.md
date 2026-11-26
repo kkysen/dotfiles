@@ -67,17 +67,18 @@ in every project—commit messages, markdown files, code comments—not just com
   (e.g. "on GitHub", "uses Homebrew"). Only the literal command/file token gets backticks.
 - When you do use an em dash, don't put spaces around it: `word—word`, not `word — word`.
 - Shell/env variables get their sigil in prose too: `` `$PATH` ``, not `` `PATH` ``.
+- Always use the Oxford comma in a list of three or more: `a, b, and c`, not `a, b and c`.
 
 PR descriptions (and issue/PR comments) are the exception to semantic line breaks:
 they aren't monospaced, and GitHub renders every newline, so don't break lines within a paragraph there.
 Write each paragraph or list item as one line, separated by blank lines,
 the same way `gh pr create --fill` joins a commit body's lines.
-The backtick and em dash rules still apply.
+The backtick, em dash, and Oxford comma rules still apply.
 
 This has been missed repeatedly specifically on commit messages,
 including right after drafting one correctly moments earlier for a different message.
 Before running `git commit`, re-read the exact message being passed and check it
-against both rules above, as its own step, not just when writing prose elsewhere.
+against the rules above, as its own step, not just when writing prose elsewhere.
 
 Never write a commit message inline on the command line
 (`git commit -m "..."` or `git commit -m "$(cat <<'EOF' ... EOF)"`),
