@@ -9,6 +9,7 @@ You must use a `Co-authored-by:` line at the bottom of each commit.
 Note that `Co-authored-by:` is lowercase.
 No need for any `Claude-Session:`.
 Include the model name like you usually do.
+When more than one model worked on a commit, add a `Co-authored-by:` line for each.
 
 ## Questions come first
 
