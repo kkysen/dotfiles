@@ -52,6 +52,11 @@ so `dispatch.sh` runs the repo's own hook of the same name itself, if there is o
 so `home/functions.sh` wraps it to hide that setting from it;
 it installs into `.git/hooks` either way.
 
+`commit-msg` first runs `config/git/hooks/check-commit-message.sh` in every repo,
+which refuses a commit message whose `Co-authored-by:` trailer for Claude is misspelled or repeated,
+or that has a `Claude-Session:` line or an em dash.
+A commit made by `claude` (`$CLAUDECODE` is set) must also have the trailer.
+
 In repos with a `.pre-commit-config.yaml`, `dispatch.sh` also checks commits
 that skipped the `pre-commit` hook: git runs it only for `git commit`,
 not for the commits `git cherry-pick` and `git rebase` make, which run only `post-commit`.
