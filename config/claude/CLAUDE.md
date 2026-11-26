@@ -202,6 +202,13 @@ and hands mechanical, fully specified substeps back as specs for a lighter model
 unless finishing them is cheaper than writing the spec.
 When the split is clear before starting, the main session makes it,
 giving each part its own agent.
+Each agent gets one task, and a new task gets a new agent,
+never a message to one that's already running.
+Every agent prompt has a `Task:` line (its one task), a `Commits:` line
+(each commit it should make, or `none`), and a `Model and effort:` line
+(why that model and effort fit this task), and sets the `model` and `effort` parameters;
+`agent-prompt-check.sh` refuses a launch without them,
+and a message to another agent that doesn't start with `Same task:`.
 
 The main session orchestrates: it plans, decides, delegates,
 and reviews what its subagents report.
