@@ -210,6 +210,11 @@ Every agent prompt has a `Task:` line (its one task), a `Commits:` line
 `agent-prompt-check.sh` refuses a launch without them,
 and a message to another agent that doesn't start with `Same task:`.
 
+Subagents read narrowly, since every later step re-reads whatever entered their context:
+`rg` and line ranges instead of whole files,
+`git diff --stat` before any full diff and then only the files it needs,
+and long command output (tests, builds, hooks) sent to a log file and read with `tail` or `rg`.
+
 The main session orchestrates: it plans, decides, delegates,
 and reviews what its subagents report.
 These instructions are the request to use subagents,
