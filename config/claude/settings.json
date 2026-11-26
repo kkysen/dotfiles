@@ -33,6 +33,15 @@
             "command": "atuin hook claude-code"
           }
         ]
+      },
+      {
+        "matcher": "Agent|Task|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/agent-prompt-check.sh"
+          }
+        ]
       }
     ],
     "Notification": [
