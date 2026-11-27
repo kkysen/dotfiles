@@ -102,6 +102,14 @@ Never use em dashes in code: this includes comments, string literals,
 and commit messages, not just prose written directly to the user.
 Use a colon, comma, semicolon, or a second sentence instead, whichever fits.
 
+Never use an any-like type (Python's `Any`, TypeScript's `any`, and the like)
+unless there truly is no precise type.
+A record or value whose shape we define gets its exact type
+(a `TypedDict`, an interface, a union);
+an any-like type turns the type checker off exactly where a mismatch would matter.
+Even for data from outside, prefer a precise or unknown-until-checked type
+(e.g. TypeScript's `unknown`) over one that silently accepts anything.
+
 ### Bash
 
 Declare one variable per `local` line, not `local a=1 b=2` on one line.
