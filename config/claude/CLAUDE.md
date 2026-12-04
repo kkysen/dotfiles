@@ -117,6 +117,11 @@ Declare one variable per `local` line, not `local a=1 b=2` on one line.
 so a failing command substitution in `b`'s value goes undetected. One per line
 also keeps diffs minimal when a single variable is added, removed, or changed.
 
+Never embed a program in another language in a shell script
+(a heredoc fed to `python -`, `node -`, and the like).
+Give it its own file, which the shell script runs,
+so it gets the same linters, type checkers, and tests as the rest of the code.
+
 When running commands to find/search things,
 use `rg` instead of `grep`, and `fd` instead of `find`.
 
