@@ -161,6 +161,12 @@ docs describing how things stand, plans, `README.md`, comments, docstrings.
 Check them against the rebased branch as their own step before pushing,
 and fix each stale line in the commit that makes it stale.
 
+A PR that builds on another open PR is stacked with the `gh stack` extension
+(`gh stack link <bottom PR> <top PR>` for PRs that exist, `gh stack init`/`add`/`submit` for new branches),
+not only by setting its base branch with `gh pr create --base`.
+Never call a PR stacked unless `gh stack` made it one.
+`gh stack link` refuses a PR already merged, so check the lower one is still open first.
+
 ## Temporary files
 
 Never write anything big (pickles, simulation outputs, logs of full runs, build artifacts)
