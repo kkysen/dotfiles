@@ -61,6 +61,7 @@ link config/claude/agent-prompt-check.sh .claude/agent-prompt-check.sh
 link config/claude/commit-message-check.sh .claude/commit-message-check.sh
 link config/claude/kill-check.sh .claude/kill-check.sh
 link config/claude/search-tool-check.sh .claude/search-tool-check.sh
+link config/claude/push-check.sh .claude/push-check.sh
 link config/claude/skills/delegating .claude/skills/delegating
 link config/wsl-browser.sh .local/bin/wsl-browser
 link config/starship.toml .config/starship.toml

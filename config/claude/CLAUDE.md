@@ -67,7 +67,8 @@ This once created a Cloudflare org under a name I never chose, which can't be de
 
 ## Git
 
-- Never `git push` (or push a branch/tag) unless I ask in that specific instance, in every project.
+- Never `git push` (or push a branch/tag) unless I ask in that specific instance, in every project;
+  `push-check.sh` makes every push ask me.
 - One commit per separate change.
 - A failing `post-commit` check after a `git cherry-pick` or `git rebase` means that commit must be fixed before it lands.
 - A rebase isn't done when commits apply cleanly: as its own step before pushing,

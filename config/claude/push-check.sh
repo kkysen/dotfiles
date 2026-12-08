@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# A Claude Code `PreToolUse` hook on `Bash`:
+# make every `git push` ask the user first, even in auto mode,
+# since a push is only ever done when the user asked for that specific one.
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR source=hook-lib.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/hook-lib.sh"
+
+command="$(jq -r '.tool_input.command // ""')"
+
+# `git`, any options (like `-C <path>`), then the `push` subcommand, so `git stash push` passes.
+git_push='^git(([[:space:]]+-[Cc])?[[:space:]]+-[^[:space:]]*|[[:space:]]+-[Cc][[:space:]]+[^[:space:]]+)*[[:space:]]+push([[:space:]]|$)'
+
+while IFS= read -r cmd; do
+    if [[ $cmd =~ $git_push ]]; then
+        decide ask "Pushing needs the user's go-ahead for this specific push."
+    fi
+done < <(commands_in "$command")
