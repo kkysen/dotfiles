@@ -48,7 +48,7 @@ Agent | Task)
     ((${#missing[@]} == 0)) && exit 0
     list="$(printf '%s, ' "${missing[@]}")"
     deny "This agent launch is missing: ${list%, }.
-Every agent prompt needs these lines (see \"Choices\" in \`~/.claude/CLAUDE.md\`):
+Every agent prompt needs these lines (see the \`delegating\` skill):
 - \`Task:\` the one task this agent does. If the work splits into parts known now, each part gets its own agent.
 - \`Commits:\` each commit it should make, one per separate change, or \`none\`.
 - \`Model and effort:\` why this model and this effort fit this task specifically (above Opus medium, ask the user first).
@@ -62,6 +62,6 @@ SendMessage)
     [[ $message == 'Same task:'* ]] && exit 0
     deny "A message to another agent must start with \`Same task:\`,
 saying it's about the task that agent was started for (an answer, a correction, a follow-up on a page it read).
-A new task goes to a new agent, never to one already running (see \"Choices\" in \`~/.claude/CLAUDE.md\`)."
+A new task goes to a new agent, never to one already running (see the \`delegating\` skill)."
     ;;
 esac

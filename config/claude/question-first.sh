@@ -2,7 +2,7 @@
 # A Claude Code `UserPromptSubmit` hook: when the prompt has a `?`,
 # remind Claude to answer the question before doing anything else.
 #
-# The rule is already in `CLAUDE.md` ("Questions come first"),
+# The rule is already in `CLAUDE.md` ("Never go silent"),
 # but it kept being broken mid-task: a subagent's report or more work arrived,
 # and the answer never went out.
 # A `?` alone doesn't make a question (it may be in pasted code or a URL),
