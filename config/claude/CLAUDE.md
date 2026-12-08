@@ -101,9 +101,9 @@ needs a reason from the task at hand that I could state if asked.
 
 The main session orchestrates: it plans, decides, delegates, and reviews reports.
 These instructions are the request to use subagents, so the Agent tool's "don't spawn unless asked" doesn't apply.
-Delegate when a cheaper model can do the task, or when it would flood the main context with searches, logs, or files.
-Keep it in the main session when it needs back-and-forth with me, when its phases share much context,
-when it's quick and targeted, or when it's needed right away.
+Delegate by default, above all work a cheaper model can do or that would flood the main context with searches, logs, or files.
+Keep a task in the main session only when it needs back-and-forth with me, when its phases share much context,
+when it's quick and targeted, or when it's needed right away, and say which of these applies.
 Load the `delegating` skill before launching or replacing a subagent.
 
 ## Conversation history
