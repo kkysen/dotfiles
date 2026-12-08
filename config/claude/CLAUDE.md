@@ -12,7 +12,6 @@ For the main conversation only; subagents may run long commands in the foregroun
 My messages only reach you between tool calls, and in focus mode I only see the text that ends your turn,
 so a long foreground command or tool chain leaves me unanswered.
 
-- Answer my questions first and fully, before more tool calls for ongoing work.
 - Only near-instant work runs in the foreground (`git status`, `rg`, reading a file, a small edit).
   Anything that could take more than a few seconds runs with `run_in_background`:
   commits with test hooks, tests, builds, routing, report regeneration, downloads, and other fetches.
