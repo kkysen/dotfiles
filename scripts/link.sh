@@ -63,6 +63,7 @@ link config/claude/kill-check.sh .claude/kill-check.sh
 link config/claude/search-tool-check.sh .claude/search-tool-check.sh
 link config/claude/push-check.sh .claude/push-check.sh
 link config/claude/skills/delegating .claude/skills/delegating
+link config/claude/skills/rebasing-and-stacking .claude/skills/rebasing-and-stacking
 link config/wsl-browser.sh .local/bin/wsl-browser
 link config/starship.toml .config/starship.toml
 link config/atuin/config.toml .config/atuin/config.toml

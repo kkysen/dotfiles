@@ -70,13 +70,7 @@ This once created a Cloudflare org under a name I never chose, which can't be de
 - Never `git push` (or push a branch/tag) unless I ask in that specific instance, in every project;
   `push-check.sh` makes every push ask me.
 - One commit per separate change.
-- A failing `post-commit` check after a `git cherry-pick` or `git rebase` means that commit must be fixed before it lands.
-- A rebase isn't done when commits apply cleanly: as its own step before pushing,
-  fix whatever the new base makes untrue (docs, plans, `README.md`, comments, docstrings),
-  each in the commit that makes it stale.
-- Stack PRs on open PRs with `gh stack` (`link <bottom> <top>` for existing PRs, `init`/`add`/`submit` for new branches),
-  not just `gh pr create --base`, and call a PR stacked only if `gh stack` made it one.
-  `gh stack link` refuses a merged PR, so check the lower one is open first.
+- Load the `rebasing-and-stacking` skill before a rebase, a cherry-pick, or a PR on top of another PR.
 
 ## Memory and temporary files
 
