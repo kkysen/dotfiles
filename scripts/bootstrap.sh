@@ -255,7 +255,7 @@ gh_extensions=(
     github/gh-stack # `gh stack`
 )
 for extension in "${gh_extensions[@]}"; do
-    if ! gh extension list | cut -f2 | grep -qxF "$extension"; then
+    if ! grep -qxF "$extension" < <(gh extension list | cut -f2); then
         set -x
         gh extension install "$extension"
         set +x

@@ -68,7 +68,7 @@ link config/systemd/user/claude.slice .config/systemd/user/claude.slice
 # Only from a terminal, so CI and other non-interactive runs skip it.
 rclone_remote() {
     local name="$1"
-    if [ -t 0 ] && ! rclone listremotes | grep -qxF "$name:"; then
+    if [ -t 0 ] && ! grep -qxF "$name:" < <(rclone listremotes); then
         echo_and_run rclone config create "$@"
     fi
 }
