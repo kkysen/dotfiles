@@ -35,6 +35,10 @@
           {
             "type": "command",
             "command": "$HOME/.claude/commit-message-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.claude/kill-check.sh"
           }
         ]
       },

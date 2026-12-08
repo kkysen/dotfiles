@@ -53,8 +53,7 @@ commit messages are where they've been missed most.
 - Never embed another language's program in a shell script (a heredoc into `python -`, `node -`):
   give it its own file so it gets linted, type checked, and tested.
 - Search with `rg` and `fd`, not `grep` and `find`.
-- Never `pkill`, `pkill -f`, or `pgrep ... | xargs kill`: they've killed the running job itself and unrelated processes.
-  List with `pgrep -a`, check each, then `kill` exact PIDs. For your own background jobs, use the task-stop tool.
+- Kill exact PIDs, never by name: `kill-check.sh` refuses `pkill`, `killall`, and `pgrep ... | xargs kill`.
 
 ## Permanent actions
 

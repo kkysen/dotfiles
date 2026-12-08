@@ -59,6 +59,7 @@ link config/claude/notify-windows.sh .claude/notify-windows.sh
 link config/claude/question-first.sh .claude/question-first.sh
 link config/claude/agent-prompt-check.sh .claude/agent-prompt-check.sh
 link config/claude/commit-message-check.sh .claude/commit-message-check.sh
+link config/claude/kill-check.sh .claude/kill-check.sh
 link config/claude/skills/delegating .claude/skills/delegating
 link config/wsl-browser.sh .local/bin/wsl-browser
 link config/starship.toml .config/starship.toml
