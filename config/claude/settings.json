@@ -39,6 +39,10 @@
           {
             "type": "command",
             "command": "$HOME/.claude/kill-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.claude/search-tool-check.sh"
           }
         ]
       },

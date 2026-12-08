@@ -52,7 +52,7 @@ commit messages are where they've been missed most.
 - Bash: one variable per `local` line (`local a=1 b=2` hides a failing substitution behind `local`'s status).
 - Never embed another language's program in a shell script (a heredoc into `python -`, `node -`):
   give it its own file so it gets linted, type checked, and tested.
-- Search with `rg` and `fd`, not `grep` and `find`.
+- Search with `rg` and `fd`, not `grep` and `find`, which `search-tool-check.sh` refuses as commands.
 - Kill exact PIDs, never by name: `kill-check.sh` refuses `pkill`, `killall`, and `pgrep ... | xargs kill`.
 
 ## Permanent actions
