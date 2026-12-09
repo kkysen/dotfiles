@@ -54,6 +54,8 @@ link config/git/hooks .config/git/hooks
 link config/git/ignore .config/git/ignore
 link config/claude/settings.json .claude/settings.json
 link config/claude/CLAUDE.md .claude/CLAUDE.md
+# Shared with every coding agent; `CLAUDE.md` imports it from here.
+link config/agents/AGENTS.md .codex/AGENTS.md
 link config/claude/statusline-command.sh .claude/statusline-command.sh
 link config/claude/notify-windows.sh .claude/notify-windows.sh
 link config/claude/question-first.sh .claude/question-first.sh

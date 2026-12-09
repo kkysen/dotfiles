@@ -23,7 +23,7 @@ jq -n '{
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
         permissionDecisionReason: (
-            "Never give a commit message inline with `-m` or `--message` (see \"Prose formatting\" in `~/.claude/CLAUDE.md`). "
+            "Never give a commit message inline with `-m` or `--message` (see \"Prose formatting\" in `~/.codex/AGENTS.md`). "
             + "Write the message with the `Write` tool to a scratch file, exactly as it should read, "
             + "re-read it against the prose rules, then run `git commit -F <file>` (or `--amend -F <file>`)."
         )

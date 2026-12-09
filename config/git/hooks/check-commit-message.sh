@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Check a commit message against the attribution style `~/.claude/CLAUDE.md` asks for.
+# Check a commit message against the attribution style `~/.codex/AGENTS.md` asks for.
 #
 # Run by `dispatch.sh` as the global `commit-msg` hook, so it checks every repo.
 # `$1` is the commit message file, as git passes it to `commit-msg`.
