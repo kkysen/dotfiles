@@ -8,7 +8,11 @@
 # has no shell quoting at all, so the mistake can't happen.
 set -euo pipefail
 
-command="$(jq -r '.tool_input.command // ""')"
+# shellcheck source-path=SCRIPTDIR source=hook-lib.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/hook-lib.sh"
+
+# A `-m` in single quotes is only text, such as a label naming this hook.
+command="$(without_single_quoted "$(jq -r '.tool_input.command // ""')")"
 
 # `git`, then `commit` as a later word (allowing `git -C <path> commit`).
 git_commit='(^|[^[:alnum:]_./-])git([[:space:]]+[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)'

@@ -24,6 +24,19 @@ commands_in() {
     done < <(tr '|&;(){}`' '[\n*]' <<<"$1")
 }
 
+# Print the Bash command `$1` without its single-quoted text.
+# Nothing in single quotes runs (save `bash -c '...'`, which is rare),
+# so a command or flag there is only a string, such as a pattern or test input.
+# Double-quoted text stays, since a `"$(...)"` in it does run.
+without_single_quoted() {
+    local command="$1"
+    local single_quoted="'[^']*'"
+    while [[ $command =~ $single_quoted ]]; do
+        command="${command/"${BASH_REMATCH[0]}"/}"
+    done
+    printf '%s\n' "$command"
+}
+
 # Print the hook output that makes Claude Code or Codex apply `$1` (`deny` or `ask`) for reason `$2`, then exit.
 decide() {
     jq -n --arg decision "$1" --arg reason "$2" '{

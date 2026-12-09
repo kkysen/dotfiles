@@ -8,14 +8,7 @@ set -euo pipefail
 # shellcheck source-path=SCRIPTDIR source=hook-lib.sh
 source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/hook-lib.sh"
 
-command="$(jq -r '.tool_input.command // ""')"
-# Drop single-quoted text first: nothing in it runs (save `bash -c '...'`, which is rare),
-# and a `grep` there is only a string, such as a pattern or test input.
-# Double-quoted text stays, since a `"$(grep ...)"` in it does run.
-single_quoted="'[^']*'"
-while [[ $command =~ $single_quoted ]]; do
-    command="${command/"${BASH_REMATCH[0]}"/}"
-done
+command="$(without_single_quoted "$(jq -r '.tool_input.command // ""')")"
 
 while IFS= read -r cmd; do
     case "$cmd" in
