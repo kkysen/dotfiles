@@ -24,12 +24,19 @@ Each agent gets one task; a new task gets a new agent,
 never a message to one already running.
 
 Every prompt has:
-- `Task:` its one task.
+- `Task:` its one task, on one line, not pointing to a list of tasks.
 - `Commits:` each commit it should make, one per separate change, or `none`.
 - `Model and effort:` why that model and effort fit this task.
+- `Done when:` the concrete point to stop at, e.g. "matches at normal zoom" or "tests pass".
+  Never "as close as possible": an open-ended goal kept one agent polishing
+  sub-point details nobody would see, for 280k tokens.
+- `Budget:` a cap on tool calls (and image reads, for visual work),
+  and to stop and report on hitting it rather than push on.
+- `Why not Sonnet:` for an Opus or Fable `model`, what in this task needs more.
 
 It also sets the `model` and `effort` parameters (except for a fork).
 `agent-prompt-check.sh` refuses a launch without these,
+a prompt whose `Task:` bundles several tasks,
 and a message to another agent that doesn't start with `Same task:`.
 
 ## Reading narrowly
