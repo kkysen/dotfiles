@@ -39,6 +39,15 @@ It also sets the `model` and `effort` parameters (except for a fork).
 a prompt whose `Task:` bundles several tasks,
 and a message to another agent that doesn't start with `Same task:`.
 
+## Checking work cheaply
+
+Have subagents check their work the cheapest way that settles it:
+a text diff, a page count, or a test before an image.
+Images cost far more tokens than text, so a visual check reads few of them,
+on disk, not in tmpfs.
+A goal finer than the user can see ("pixel-perfect", "within a point")
+needs the user's say-so before it goes in a prompt.
+
 ## Reading narrowly
 
 Tell subagents to read narrowly, since every later step re-reads whatever entered their context:
