@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for the Claude Code `PreToolUse` hooks on `Bash`, sourced by them.
+# Shared helpers for the `PreToolUse` hooks on `Bash`, sourced by them.
 
 # Print each simple command in the Bash command `$1`, one per line,
 # without leading variable assignments or wrappers like `sudo` and `time`.
@@ -24,7 +24,7 @@ commands_in() {
     done < <(tr '|&;(){}`' '[\n*]' <<<"$1")
 }
 
-# Print the hook output that makes Claude Code apply `$1` (`deny` or `ask`) for reason `$2`, then exit.
+# Print the hook output that makes Claude Code or Codex apply `$1` (`deny` or `ask`) for reason `$2`, then exit.
 decide() {
     jq -n --arg decision "$1" --arg reason "$2" '{
         hookSpecificOutput: {

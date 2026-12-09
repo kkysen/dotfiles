@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A Claude Code `PreToolUse` hook on `Bash`:
+# A `PreToolUse` hook on `Bash` for Claude Code and Codex:
 # refuse a `git commit` whose message is given inline with `-m` or `--message`.
 #
 # Composing a commit message as a shell argument kept mangling its backticks,
@@ -24,7 +24,7 @@ jq -n '{
         permissionDecision: "deny",
         permissionDecisionReason: (
             "Never give a commit message inline with `-m` or `--message` (see \"Prose formatting\" in `~/.codex/AGENTS.md`). "
-            + "Write the message with the `Write` tool to a scratch file, exactly as it should read, "
+            + "Write the message to a scratch file with your file-writing tool (`Write` in Claude Code), exactly as it should read, "
             + "re-read it against the prose rules, then run `git commit -F <file>` (or `--amend -F <file>`)."
         )
     }

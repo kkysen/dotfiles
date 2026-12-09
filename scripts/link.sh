@@ -64,6 +64,12 @@ link config/claude/commit-message-check.sh .claude/commit-message-check.sh
 link config/claude/kill-check.sh .claude/kill-check.sh
 link config/claude/search-tool-check.sh .claude/search-tool-check.sh
 link config/claude/push-check.sh .claude/push-check.sh
+# Codex runs the same `Bash` hooks, from its own directory.
+link config/codex/hooks.json .codex/hooks.json
+link config/claude/commit-message-check.sh .codex/hooks/commit-message-check.sh
+link config/claude/kill-check.sh .codex/hooks/kill-check.sh
+link config/claude/search-tool-check.sh .codex/hooks/search-tool-check.sh
+link config/claude/push-check.sh .codex/hooks/push-check.sh
 link config/claude/skills/delegating .claude/skills/delegating
 link config/claude/skills/rebasing-and-stacking .claude/skills/rebasing-and-stacking
 link config/wsl-browser.sh .local/bin/wsl-browser

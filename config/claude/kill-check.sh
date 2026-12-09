@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A Claude Code `PreToolUse` hook on `Bash`:
+# A `PreToolUse` hook on `Bash` for Claude Code and Codex:
 # refuse killing processes by name (`pkill`, `killall`, `pgrep ... | xargs kill`).
 #
 # `pkill -f` matches its own shell's command line, which has killed the running job itself,

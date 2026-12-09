@@ -1,0 +1,53 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "atuin hook codex"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.codex/hooks/commit-message-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.codex/hooks/kill-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.codex/hooks/search-tool-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.codex/hooks/push-check.sh deny"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "atuin hook codex"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "atuin hook codex"
+          }
+        ]
+      }
+    ]
+  }
+}

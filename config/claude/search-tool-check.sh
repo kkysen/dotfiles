@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A Claude Code `PreToolUse` hook on `Bash`:
+# A `PreToolUse` hook on `Bash` for Claude Code and Codex:
 # refuse running `grep` or `find` as a command, since `rg` and `fd` do everything they do,
 # including filtering piped output (`... | rg -q x`).
 # Scripts the command runs aren't affected, only the command itself.
