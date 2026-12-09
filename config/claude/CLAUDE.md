@@ -28,7 +28,8 @@ so a long foreground command or tool chain leaves me unanswered.
 
 `commit-message-check.sh`, `search-tool-check.sh`, and `kill-check.sh` refuse
 `git commit -m`, `grep` and `find`, and killing by name;
-`push-check.sh` makes every `git push` ask me.
+`push-check.sh` makes every `git push` ask me;
+`tmpfs-output-check.sh` refuses rendering images, PDFs, or video into `/tmp` or the scratchpad.
 Write commit messages with the `Write` tool.
 
 ## Git

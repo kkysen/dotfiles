@@ -50,6 +50,10 @@
           {
             "type": "command",
             "command": "$HOME/.claude/push-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.claude/tmpfs-output-check.sh"
           }
         ]
       },

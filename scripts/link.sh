@@ -64,6 +64,7 @@ link config/claude/commit-message-check.sh .claude/commit-message-check.sh
 link config/claude/kill-check.sh .claude/kill-check.sh
 link config/claude/search-tool-check.sh .claude/search-tool-check.sh
 link config/claude/push-check.sh .claude/push-check.sh
+link config/claude/tmpfs-output-check.sh .claude/tmpfs-output-check.sh
 # Codex runs the same `Bash` hooks, from its own directory.
 link config/codex/hooks.json .codex/hooks.json
 link config/claude/commit-message-check.sh .codex/hooks/commit-message-check.sh
