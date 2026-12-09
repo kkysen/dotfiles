@@ -224,6 +224,23 @@ for package in "${brew_packages[@]}"; do
     fi
 done
 
+# Install via Windows' `winget`, on WSL only, for Windows desktop apps.
+# `winget list` exits nonzero when the package isn't installed.
+winget_packages=(
+    # T3 Code, a desktop GUI for coding agents.
+    # It runs its agents inside WSL once a distro is picked in Settings → Sharing & access.
+    T3Tools.T3Code
+)
+if [ -n "${WSL_DISTRO_NAME:-}" ]; then
+    for package in "${winget_packages[@]}"; do
+        if ! winget.exe list --id "$package" --exact --accept-source-agreements >/dev/null 2>&1; then
+            set -x
+            winget.exe install --id "$package" --exact --source winget --accept-package-agreements --accept-source-agreements
+            set +x
+        fi
+    done
+fi
+
 # `gh` and `atuin` need interactive login, which would hang CI forever.
 # GitHub Actions (and most other CI providers) set `$CI`, so skip both there;
 # the tools themselves are still installed above via `mise_packages`.
