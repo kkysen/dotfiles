@@ -111,6 +111,7 @@ mise_packages=(
     cargo:cargo-insta # `cargo-insta`/`aqua:mitsuhiko/insta` doesn't support linux/arm64
     ccache
     claude
+    codex
     delta
     deno
     dua

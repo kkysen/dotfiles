@@ -39,6 +39,7 @@ commands=(
     "clang-format-$llvm_version"
     "clang-tidy-$llvm_version"
     claude
+    codex
     delta
     deno
     dua
