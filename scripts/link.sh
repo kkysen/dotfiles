@@ -137,6 +137,26 @@ if [ -n "${WSL_DISTRO_NAME:-}" ] && windows_local_app_data="$(cd /mnt/c && cmd.e
     done
 fi
 
+# Under WSL, have T3 Code (installed by `bootstrap.sh`) run only its WSL backend,
+# since the agents it drives (`claude`, `codex`) and the projects are all in WSL.
+# These are the keys its Settings → Sharing & access → WSL backend → Use only WSL saves.
+# The rest of the file is the app's own state (like window bounds), so it's merged into, not linked.
+if [ -n "${WSL_DISTRO_NAME:-}" ] && windows_user_profile="$(cd /mnt/c && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')"; then
+    t3_settings="$(wslpath "$windows_user_profile")/.t3/userdata/desktop-settings.json"
+    t3_wsl_only="$(jq -n --arg distro "$WSL_DISTRO_NAME" '{wslBackendEnabled: true, wslDistro: $distro, wslOnly: true}')"
+    t3_current="$(cat "$t3_settings" 2>/dev/null || echo '{}')"
+    if [ "$(jq --argjson want "$t3_wsl_only" '. * $want == .' <<<"$t3_current")" != true ]; then
+        # Only change them while the app is closed, so it and this script never both write the file.
+        if (cd /mnt/c && tasklist.exe /FI 'IMAGENAME eq T3 Code (Beta).exe' /NH 2>/dev/null) | tr -d '\r' | rg -qF 'T3 Code'; then
+            echo "Quit T3 Code and rerun link.sh to set it to run only in WSL." >&2
+        else
+            mkdir -p "$(dirname "$t3_settings")"
+            jq --argjson want "$t3_wsl_only" '. * $want' <<<"$t3_current" >"$t3_settings.tmp"
+            echo_and_run mv "$t3_settings.tmp" "$t3_settings"
+        fi
+    fi
+fi
+
 if [ -d "$BACKUP_DIR" ]; then
     echo
     echo "Pre-existing files backed up under $BACKUP_DIR"
