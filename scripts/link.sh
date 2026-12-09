@@ -137,24 +137,40 @@ if [ -n "${WSL_DISTRO_NAME:-}" ] && windows_local_app_data="$(cd /mnt/c && cmd.e
     done
 fi
 
-# Under WSL, have T3 Code (installed by `bootstrap.sh`) run only its WSL backend,
-# since the agents it drives (`claude`, `codex`) and the projects are all in WSL.
-# These are the keys its Settings → Sharing & access → WSL backend → Use only WSL saves.
-# The rest of the file is the app's own state (like window bounds), so it's merged into, not linked.
-if [ -n "${WSL_DISTRO_NAME:-}" ] && windows_user_profile="$(cd /mnt/c && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')"; then
-    t3_settings="$(wslpath "$windows_user_profile")/.t3/userdata/desktop-settings.json"
-    t3_wsl_only="$(jq -n --arg distro "$WSL_DISTRO_NAME" '{wslBackendEnabled: true, wslDistro: $distro, wslOnly: true}')"
-    t3_current="$(cat "$t3_settings" 2>/dev/null || echo '{}')"
-    if [ "$(jq --argjson want "$t3_wsl_only" '. * $want == .' <<<"$t3_current")" != true ]; then
-        # Only change them while the app is closed, so it and this script never both write the file.
-        if (cd /mnt/c && tasklist.exe /FI 'IMAGENAME eq T3 Code (Beta).exe' /NH 2>/dev/null) | tr -d '\r' | rg -qF 'T3 Code'; then
-            echo "Quit T3 Code and rerun link.sh to set it to run only in WSL." >&2
-        else
-            mkdir -p "$(dirname "$t3_settings")"
-            jq --argjson want "$t3_wsl_only" '. * $want' <<<"$t3_current" >"$t3_settings.tmp"
-            echo_and_run mv "$t3_settings.tmp" "$t3_settings"
-        fi
+# T3 Code (installed by `bootstrap.sh`) keeps its settings in JSON files that also hold its own state,
+# so set our keys in them (`$2`, a JSON object) rather than linking the files.
+# Only while T3 Code is closed, so it and this script never both write a file.
+set_t3_settings() {
+    local file="$1"
+    local want="$2"
+    local current
+    current="$(cat "$file" 2>/dev/null || echo '{}')"
+    if [ "$(jq --argjson want "$want" '. + $want == .' <<<"$current")" = true ]; then
+        return
     fi
+    # Not piped straight into `rg -q`: it exits at the first match,
+    # and under `pipefail` the `SIGPIPE` that kills `tasklist.exe` fails the whole check.
+    local processes
+    processes="$(cd /mnt/c && tasklist.exe /FI 'IMAGENAME eq T3 Code (Beta).exe' /NH 2>/dev/null | tr -d '\r')"
+    if rg -qF 'T3 Code' <<<"$processes"; then
+        echo "Quit T3 Code and rerun link.sh to set its settings in $file." >&2
+        return
+    fi
+    mkdir -p "$(dirname "$file")"
+    jq --argjson want "$want" '. + $want' <<<"$current" >"$file.tmp"
+    echo_and_run mv "$file.tmp" "$file"
+}
+if [ -n "${WSL_DISTRO_NAME:-}" ] && windows_user_profile="$(cd /mnt/c && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')"; then
+    # Run only the WSL backend, since the agents it drives (`claude`, `codex`) and the projects are all in WSL.
+    # These are the keys Settings → Sharing & access → WSL backend → Use only WSL saves.
+    set_t3_settings "$(wslpath "$windows_user_profile")/.t3/userdata/desktop-settings.json" \
+        "$(jq -n --arg distro "$WSL_DISTRO_NAME" '{wslBackendEnabled: true, wslDistro: $distro, wslOnly: true}')"
+    # The WSL backend's own settings: start new threads the way `config/claude/settings.json` starts sessions.
+    # T3 Code always passes a model and a permission mode, overriding Claude Code's own defaults,
+    # so give it the same ones: Opus (`"model": "opus"`) in auto mode.
+    # No effort option, so Claude Code picks it from its own settings (`effortLevel`, `modelSettings`).
+    set_t3_settings "$HOME/.t3/userdata/settings.json" \
+        '{"defaultModelSelection": {"instanceId": "claudeAgent", "model": "claude-opus-5-5"}, "defaultRuntimeMode": "auto"}'
 fi
 
 if [ -d "$BACKUP_DIR" ]; then
