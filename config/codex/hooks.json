@@ -6,23 +6,28 @@
         "hooks": [
           {
             "type": "command",
-            "command": "atuin hook codex"
+            "command": "atuin hook codex",
+            "statusMessage": "atuin: record the command"
           },
           {
             "type": "command",
-            "command": "$HOME/.codex/hooks/commit-message-check.sh"
+            "command": "$HOME/.codex/hooks/commit-message-check.sh",
+            "statusMessage": "Refuse inline commit messages"
           },
           {
             "type": "command",
-            "command": "$HOME/.codex/hooks/kill-check.sh"
+            "command": "$HOME/.codex/hooks/kill-check.sh",
+            "statusMessage": "Refuse killing processes by name"
           },
           {
             "type": "command",
-            "command": "$HOME/.codex/hooks/search-tool-check.sh"
+            "command": "$HOME/.codex/hooks/search-tool-check.sh",
+            "statusMessage": "Refuse grep and find"
           },
           {
             "type": "command",
-            "command": "$HOME/.codex/hooks/push-check.sh deny"
+            "command": "$HOME/.codex/hooks/push-check.sh deny",
+            "statusMessage": "Refuse git push"
           }
         ]
       }
@@ -33,7 +38,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "atuin hook codex"
+            "command": "atuin hook codex",
+            "statusMessage": "atuin: record the result"
           }
         ]
       }
@@ -44,7 +50,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "atuin hook codex"
+            "command": "atuin hook codex",
+            "statusMessage": "atuin: record the failure"
           }
         ]
       }
