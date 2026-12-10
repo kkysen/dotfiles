@@ -10,6 +10,10 @@ description: How to split work into subagents and write their prompts. Load it b
 There is no default model or effort: choose what fits each task,
 and state the reason, specific to that task, in the prompt.
 Never reuse the previous agent's pick because the task looks similar.
+Effort is its own choice, not a rider on the model's reason:
+pick the lowest level the task works at,
+and a higher one only for something in the task that the level below would get wrong.
+"It's the highest allowed without asking" is not a reason.
 Above Opus medium, ask the user first.
 Small, well-specified edits can go lighter, e.g. Sonnet.
 An Opus or Fable subagent keeps the parts that need judgment,
@@ -26,7 +30,9 @@ never a message to one already running.
 Every prompt has:
 - `Task:` its one task, on one line, not pointing to a list of tasks.
 - `Commits:` each commit it should make, one per separate change, or `none`.
-- `Model and effort:` why that model and effort fit this task.
+- `Model:` why that model fits this task.
+- `Effort:` why that effort fits this task, and what the level below it would get wrong.
+  For `low`, why it's enough.
 - `Done when:` the concrete point to stop at, e.g. "matches at normal zoom" or "tests pass".
   Never "as close as possible": an open-ended goal kept one agent polishing
   sub-point details nobody would see, for 280k tokens.

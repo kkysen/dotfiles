@@ -12,6 +12,8 @@
 # `Done when:`, `Budget:`, and `Why not Sonnet:` came after an open-ended Opus agent,
 # bundling four fixes and told to match a PDF "as closely as possible",
 # spent 280k tokens on details nobody could see.
+# `Model and effort:` became separate `Model:` and `Effort:` lines
+# after prompts justified only the model and set effort to the highest level allowed without asking.
 set -euo pipefail
 
 input="$(cat)"
@@ -36,11 +38,14 @@ Agent | Task)
     prompt="$(jq -r '.tool_input.prompt // ""' <<<"$input")"
     model="$(jq -r '.tool_input.model // ""' <<<"$input")"
     missing=()
-    labels=('Task:' 'Commits:' 'Model and effort:' 'Done when:' 'Budget:')
-    # Sonnet is the default; a pricier model has to say why Sonnet won't do.
-    # A fork runs on the main session's model, so it has no model choice to justify.
-    if [[ $type != fork && $model =~ opus|fable ]]; then
-        labels+=('Why not Sonnet:')
+    labels=('Task:' 'Commits:' 'Done when:' 'Budget:')
+    # A fork runs on the main session's model and effort, so it has neither choice to justify.
+    if [[ $type != fork ]]; then
+        labels+=('Model:' 'Effort:')
+        # Sonnet is the default; a pricier model has to say why Sonnet won't do.
+        if [[ $model =~ opus|fable ]]; then
+            labels+=('Why not Sonnet:')
+        fi
     fi
     for label in "${labels[@]}"; do
         if ! rg -q --fixed-strings --regexp="$label" <<<"$prompt"; then
@@ -69,7 +74,8 @@ Agent | Task)
 Every agent prompt needs these lines (see the \`delegating\` skill):
 - \`Task:\` the one task this agent does, on one line. If the work splits into parts known now, each part gets its own agent.
 - \`Commits:\` each commit it should make, one per separate change, or \`none\`.
-- \`Model and effort:\` why this model and this effort fit this task specifically (above Opus medium, ask the user first).
+- \`Model:\` why this model fits this task specifically.
+- \`Effort:\` why this effort fits this task, and what the level below it would get wrong (for \`low\`, why it's enough); above Opus medium, ask the user first.
 - \`Done when:\` the concrete point to stop at, e.g. \"matches at normal zoom\" or \"tests pass\", not \"as close as possible\".
 - \`Budget:\` a cap on tool calls (and on image reads, for visual work), and what to do on hitting it: stop and report.
 - \`Why not Sonnet:\` (only for an Opus or Fable \`model\`) what in this task needs more than Sonnet.
