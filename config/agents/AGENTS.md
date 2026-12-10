@@ -79,6 +79,7 @@ It should be invisible to me: same branches, commits, and PRs, no branch names I
 
 - Give files to open as `file:` URLs: on WSL (`$WSL_DISTRO_NAME` set), `file://wsl.localhost/<distro>/<absolute path>`;
   elsewhere `file://<absolute path>`.
+  In T3 Code, which can't open `file:` URLs, link files by plain absolute path and embed images with Markdown image syntax.
 - Give a web page's final direct URL, not click-through steps; add steps only for what to do on that page.
 
 ## Saving feedback
