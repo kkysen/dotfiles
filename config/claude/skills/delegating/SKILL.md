@@ -38,6 +38,7 @@ Every prompt has:
   sub-point details nobody would see, for 280k tokens.
 - `Budget:` a cap on tool calls (and image reads, for visual work),
   and to stop and report on hitting it rather than push on.
+- `Estimate:` its expected wall time and tokens, checked against at least every 10 minutes while it runs.
 - `Why not Sonnet:` for an Opus or Fable `model`, what in this task needs more.
 
 It also sets the `model` and `effort` parameters (except for a fork).

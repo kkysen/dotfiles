@@ -14,6 +14,8 @@
 # spent 280k tokens on details nobody could see.
 # `Model and effort:` became separate `Model:` and `Effort:` lines
 # after prompts justified only the model and set effort to the highest level allowed without asking.
+# `Estimate:` (wall time and tokens) came after an Opus agent read whole files and re-planned for 24 minutes
+# with nothing to compare its use against, so nobody noticed until it was stopped.
 set -euo pipefail
 
 input="$(cat)"
@@ -38,7 +40,7 @@ Agent | Task)
     prompt="$(jq -r '.tool_input.prompt // ""' <<<"$input")"
     model="$(jq -r '.tool_input.model // ""' <<<"$input")"
     missing=()
-    labels=('Task:' 'Commits:' 'Done when:' 'Budget:')
+    labels=('Task:' 'Commits:' 'Done when:' 'Budget:' 'Estimate:')
     # A fork runs on the main session's model and effort, so it has neither choice to justify.
     if [[ $type != fork ]]; then
         labels+=('Model:' 'Effort:')
@@ -78,6 +80,7 @@ Every agent prompt needs these lines (see the \`delegating\` skill):
 - \`Effort:\` why this effort fits this task, and what the level below it would get wrong (for \`low\`, why it's enough); above Opus medium, ask the user first.
 - \`Done when:\` the concrete point to stop at, e.g. \"matches at normal zoom\" or \"tests pass\", not \"as close as possible\".
 - \`Budget:\` a cap on tool calls (and on image reads, for visual work), and what to do on hitting it: stop and report.
+- \`Estimate:\` its expected wall time and tokens, to check it against every 10 minutes.
 - \`Why not Sonnet:\` (only for an Opus or Fable \`model\`) what in this task needs more than Sonnet.
 Except for a fork, also set the \`model\` and \`effort\` parameters explicitly."
     ;;

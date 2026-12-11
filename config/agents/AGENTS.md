@@ -68,6 +68,14 @@ Stream big results rather than holding them in memory.
 
 Never guess unless I say to. Check; if checking can't settle it, ask me.
 
+## Subagents
+
+Before launching a subagent, estimate its wall time and tokens, and write both in its prompt (`Estimate:`).
+Never let one run more than 10 minutes without checking on it
+(start a background timer, then read the end of its transcript and its notes).
+If it's past either estimate, find out why (reading whole files, re-planning, a design the plan ruled out)
+and fix the cause: stop and replace it with a tighter prompt, a smaller task, or a cheaper approach.
+
 ## Worktrees
 
 Use a worktree only when the work needs one (e.g. a subagent editing while I work in my checkout).
