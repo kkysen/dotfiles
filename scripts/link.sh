@@ -74,6 +74,7 @@ link config/claude/push-check.sh .codex/hooks/push-check.sh
 link config/claude/skills/delegating .claude/skills/delegating
 link config/claude/skills/rebasing-and-stacking .claude/skills/rebasing-and-stacking
 link config/wsl-browser.sh .local/bin/wsl-browser
+link config/claude/claude-usage.sh .local/bin/claude-usage
 link config/starship.toml .config/starship.toml
 link config/atuin/config.toml .config/atuin/config.toml
 link config/systemd/user/rclone-gdrive.service .config/systemd/user/rclone-gdrive.service
