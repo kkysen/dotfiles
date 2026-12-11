@@ -69,6 +69,16 @@ used_pct=""
 # --- Claude Code session/weekly rate-limit usage: same percentages `/usage` shows ---
 session_pct_raw="$(printf '%s' "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')"
 weekly_pct_raw="$(printf '%s' "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')"
+
+# Save the rate limits where agents can read them, since only this script is handed them.
+# Written to a temporary file and renamed, so a reader never sees half a file.
+if [ -n "$session_pct_raw$weekly_pct_raw" ]; then
+  usage_dir="${XDG_CACHE_HOME:-$HOME/.cache}/claude-usage"
+  mkdir -p "$usage_dir"
+  usage_tmp="$(mktemp "$usage_dir/.rate-limits.XXXXXX")"
+  printf '%s' "$input" | jq -c '{saved_at: (now | todate), rate_limits: .rate_limits}' >"$usage_tmp" &&
+    mv -f "$usage_tmp" "$usage_dir/rate-limits.json"
+fi
 session_pct=""
 weekly_pct=""
 [ -n "$session_pct_raw" ] && session_pct="$(printf '%.0f' "$session_pct_raw")"
