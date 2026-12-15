@@ -2,7 +2,7 @@
 # Shared helpers for the `PreToolUse` hooks on `Bash`, sourced by them.
 
 # Print each simple command in the Bash command `$1`, one per line,
-# without leading variable assignments or wrappers like `sudo` and `time`.
+# without leading variable assignments or wrappers like `sudo`, `timeout 60`, and `if`.
 # Commands are split at `|`, `&`, `;`, `(`, `)`, `{`, `}`, backticks, and newlines.
 # Quotes aren't parsed, so a separator inside a string splits it too;
 # that can only add commands to check, never hide one.
@@ -14,8 +14,14 @@ commands_in() {
         read -ra words <<<"$line"
         while ((${#words[@]} > 0)); do
             word="${words[0]}"
-            if [[ $word =~ ^[A-Za-z_][A-Za-z0-9_]*= || $word =~ ^(sudo|time|nice|nohup|exec|command|env|!)$ ]]; then
+            if [[ $word =~ ^[A-Za-z_][A-Za-z0-9_]*= || $word =~ ^(sudo|time|nice|nohup|exec|command|env|!|if|then|elif|else|while|until|do)$ ]]; then
                 words=("${words[@]:1}")
+            elif [[ $word == timeout ]]; then
+                # Also its options and durations, as in `timeout -k 5 60`.
+                words=("${words[@]:1}")
+                while [[ ${words[0]:-} =~ ^(-|[0-9.]+[smhd]?$) ]]; do
+                    words=("${words[@]:1}")
+                done
             else
                 break
             fi
