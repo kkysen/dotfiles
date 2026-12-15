@@ -14,8 +14,9 @@
 # then the prompt has no long command around it,
 # and the dry run sees the same repo and arguments that the push will.
 #
-# `$1` is the decision, `ask` by default.
+# `$1` is the decision for a push that would succeed, `ask` by default.
 # Codex passes `deny`, since it doesn't support `ask` yet and would run the push anyway.
+# Then the push is refused with the same summary, for the user to run it themselves.
 set -euo pipefail
 
 # shellcheck source-path=SCRIPTDIR source=hook-lib.sh
@@ -41,10 +42,6 @@ while IFS= read -r cmd; do
 done < <(commands_in "$command")
 "$pushes" || exit 0
 
-if [[ $decision != ask ]]; then
-    decide "$decision" "Pushing needs the user's go-ahead for this specific push."
-fi
-
 out="$(mktemp)"
 err="$(mktemp)"
 
@@ -60,6 +57,17 @@ on_exit() {
     fi
 }
 trap on_exit EXIT
+
+# Ask the user about the push described by `$1`, or refuse it if they can't be asked.
+decide_push() {
+    if [[ $decision == ask ]]; then
+        decide ask "$1"
+    fi
+    decide "$decision" "You can't push, since you can't ask the user to approve it here.
+Show the user this summary and command, so they can run it themselves:
+$1
+In \`$PWD\`: \`$command\`"
+}
 
 refuse_form() {
     decide deny "$1
@@ -127,7 +135,7 @@ PRE_PUSH_RECORD=1 GIT_TERMINAL_PROMPT=0 timeout "$dry_run_timeout" \
     </dev/null >"$out" 2>"$err" || status=$?
 
 if ((status == 124)); then
-    decide ask "The \`pre-push\` hooks did NOT finish in $dry_run_timeout s, so what this pushes is unknown: \`$command\`"
+    decide_push "The \`pre-push\` hooks did NOT finish in $dry_run_timeout s, so what this pushes is unknown: \`$command\`"
 elif ((status != 0)); then
     decide deny "The push would fail, so the user wasn't asked. \`git push --dry-run\`, which runs the \`pre-push\` hooks, exited with status $status:
 $(cat "$out" "$err" | tail -n 60 | tail -c 6000)"
@@ -203,4 +211,4 @@ fi
 if "$no_verify"; then
     summary+=$'\n'"\`--no-verify\`: the \`pre-push\` hooks are SKIPPED."
 fi
-decide ask "$summary"
+decide_push "$summary"
