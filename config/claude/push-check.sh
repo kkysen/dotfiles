@@ -45,6 +45,22 @@ if [[ $decision != ask ]]; then
     decide "$decision" "Pushing needs the user's go-ahead for this specific push."
 fi
 
+out="$(mktemp)"
+err="$(mktemp)"
+
+# Block the push if this script itself fails:
+# only exit status 2 does that, and any other failure would let the push run.
+# shellcheck disable=SC2329 # `trap` runs it.
+on_exit() {
+    local status=$?
+    rm -f "$out" "$err"
+    if ((status != 0)); then
+        echo "\`push-check.sh\` failed with status $status, so the push was refused." >&2
+        exit 2
+    fi
+}
+trap on_exit EXIT
+
 refuse_form() {
     decide deny "$1
 Run each \`git push\` as a Bash command of its own, so the user can see what it pushes:
@@ -103,9 +119,6 @@ for arg in "${args[@]}"; do
 done
 
 cd "$(jq -r '.cwd // "."' <<<"$input")"
-out="$(mktemp)"
-err="$(mktemp)"
-trap 'rm -f "$out" "$err"' EXIT
 
 # `--no-quiet` since `--quiet` would hide what's pushed.
 status=0
