@@ -18,6 +18,8 @@
 #
 # `commit-msg` first runs `check-commit-message.sh`, beside this script, in every repo.
 #
+# `pre-push` skips the repo's own hook if it just passed for the same push, see `pre_push` below.
+#
 # On top of that, in repos with a `.pre-commit-config.yaml`,
 # `post-commit` runs its `pre-commit`-stage hooks on each new commit
 # that the `pre-commit` hook didn't already pass, see `check_commit` below.
@@ -221,6 +223,32 @@ check_commit() {
     return "$status"
 }
 
+# Runs the repo's `pre-push` hook, unless it just passed for this same push.
+# `config/claude/push-check.sh` runs `git push --dry-run` with `$PRE_PUSH_RECORD` set
+# before it asks the user about an agent's push, and that runs this hook too.
+# So record what passed (the remote, and the refs and commits git gives on stdin),
+# and skip the hook once for the real push, if it's still the same.
+pre_push() {
+    local refs
+    local push
+    local passed_file
+    local passed
+    refs="$(cat)"
+    push="$*"$'\n'"$refs"
+    passed_file="$(git rev-parse --git-path pre-push-passed)"
+    passed="$(cat "$passed_file" 2>/dev/null || true)"
+    rm -f "$passed_file" 2>/dev/null || true
+    if [ -z "${PRE_PUSH_RECORD:-}" ] && [ "$push" = "$passed" ]; then
+        echo "pre-push: already passed for these commits" >&2
+        return 0
+    fi
+    # Not a pipe, which would fail under `pipefail` if the hook doesn't read its stdin.
+    run_repo_hook "$@" < <(printf '%s' "${refs:+$refs$'\n'}")
+    if [ -n "${PRE_PUSH_RECORD:-}" ] && [ -n "$hook" ]; then
+        printf '%s\n' "$push" >"$passed_file"
+    fi
+}
+
 case "$name" in
     pre-commit)
         run_repo_hook "$@"
@@ -241,6 +269,9 @@ case "$name" in
         run_repo_hook "$@" || status=$?
         check_commit || status=$?
         exit "$status"
+        ;;
+    pre-push)
+        pre_push "$@"
         ;;
     *)
         run_repo_hook "$@"

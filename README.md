@@ -57,6 +57,9 @@ which refuses a commit message whose `Co-authored-by:` trailer for Claude is mis
 or that has a `Claude-Session:` line or an em dash.
 A commit made by `claude` (`$CLAUDECODE` is set) must also have the trailer.
 
+`pre-push` skips the repo's own hook once if it just passed for the same remote and commits
+in the dry run that `config/claude/push-check.sh` does before it asks about an agent's push.
+
 In repos with a `.pre-commit-config.yaml`, `dispatch.sh` also checks commits
 that skipped the `pre-commit` hook: git runs it only for `git commit`,
 not for the commits `git cherry-pick` and `git rebase` make, which run only `post-commit`.
