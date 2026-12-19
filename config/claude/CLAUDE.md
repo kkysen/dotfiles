@@ -40,6 +40,10 @@ and refuses a push that isn't a command of its own with literal arguments (no `c
 `tmpfs-output-check.sh` refuses rendering images, PDFs, or video into `/tmp` or the scratchpad.
 Write commit messages with the `Write` tool.
 
+`push-check.sh`'s prompt counts as my asking for the push, in place of the `AGENTS.md` rule:
+when pushing work I asked for is the next step, run the push without asking in chat first.
+Only clicking deny refuses it; a prompt cancelled because I interrupted is not a refusal.
+
 ## Git
 
 Load the `rebasing-and-stacking` skill before a rebase, a cherry-pick, or a PR on top of another PR.
