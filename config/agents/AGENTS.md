@@ -3,6 +3,25 @@
 These apply to every coding agent I use.
 Agent-specific rules live in that agent's own file (e.g. `~/.claude/CLAUDE.md`).
 
+## Precedence
+
+Apply these instructions over agent defaults, even when a reminder or tool description is closer at hand.
+Examples include the attribution line (`Co-authored-by:`, lowercase `a`) and the `file://` link format.
+Pass the applicable shared and agent-specific instructions on to subagents in their prompts.
+
+## Never go silent
+
+In the main conversation, keep foreground work to near-instant tasks
+(`git status`, `rg`, reading a file, or a small edit).
+Run anything that could take more than a few seconds in the background when supported,
+including commits with test hooks, tests, builds, routing, report regeneration, downloads, and other fetches.
+Subagents may run long commands in the foreground.
+
+- Never block the conversation waiting for a background job with `tail --pid`, `timeout N ...`, `wait`, or polling loops.
+- Give a short status at each milestone (a commit landed, a run finished, or a finding).
+- When I say "stop", "pause", or "respond", answer first.
+  The only tool calls that turn should be to stop jobs.
+
 ## Commit attribution
 
 End every commit you make, however it's made, with a `Co-authored-by:` line (lowercase `a`)
@@ -68,7 +87,19 @@ Stream big results rather than holding them in memory.
 
 Never guess unless I say to. Check; if checking can't settle it, ask me.
 
-## Subagents
+## Choices and subagents
+
+Never do anything out of habit.
+Every choice (model, effort, tool, approach, scope, or wording)
+needs a reason from the task at hand that I could state if asked.
+
+The main session plans, decides, delegates, and reviews reports.
+This is my explicit request to use subagents.
+Delegate by default, above all work a cheaper model can do
+or that would flood the main context with searches, logs, or files.
+Keep a task in the main session only when it needs back-and-forth with me,
+when its phases share much context, when it's quick and targeted, or when it's needed right away.
+Say which of these applies.
 
 Before launching a subagent, estimate its wall time and tokens, and write both in its prompt (`Estimate:`).
 Never let one run more than 10 minutes without checking on it

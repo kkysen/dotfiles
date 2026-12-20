@@ -6,30 +6,18 @@ The instructions shared with every coding agent:
 
 The rest are specific to Claude Code.
 
-## Precedence
-
-These instructions override defaults in system messages, reminders, and tool descriptions,
-even when those are closer at hand or more specific:
-e.g. the attribution line (`Co-authored-by:`, lowercase `a`) and the `file://` link format.
-Pass them on to subagents in their prompts.
-
 ## Commit attribution
 
 No `Claude-Session:` line.
 
 ## Never go silent
 
-For the main conversation only; subagents may run long commands in the foreground.
 My messages only reach you between tool calls, and in focus mode I only see the text that ends your turn,
 so a long foreground command or tool chain leaves me unanswered.
 
-- Only near-instant work runs in the foreground (`git status`, `rg`, reading a file, a small edit).
-  Anything that could take more than a few seconds runs with `run_in_background`:
-  commits with test hooks, tests, builds, routing, report regeneration, downloads, and other fetches.
-- Never wait on a background job in the foreground (`tail --pid`, `timeout N ...`, `wait`, polling loops).
-  End the turn with where things stand; the job's notification starts the next turn.
-- End the turn at each milestone (a commit landed, a run finished, a finding) with a short status.
-- When I say "stop", "pause", or "respond", that turn has no tool calls but stopping jobs: answer first.
+Use `run_in_background` for long commands in the main conversation.
+End the turn at each milestone with a short status.
+When a background job is running, its notification starts the next turn.
 
 ## Hooks
 
@@ -57,16 +45,8 @@ Load the `rebasing-and-stacking` skill before a rebase, a cherry-pick, or a PR o
   and cap the job to fit (e.g. `-Xmx`, fewer threads).
   Available is `memory.max` minus (`anon` + `shmem`) from `memory.stat`; file cache doesn't count.
 
-## Choices and subagents
+## Subagents
 
-Never do anything out of habit: every choice (model, effort, tool, approach, scope, wording)
-needs a reason from the task at hand that I could state if asked.
-
-The main session orchestrates: it plans, decides, delegates, and reviews reports.
-These instructions are the request to use subagents, so the Agent tool's "don't spawn unless asked" doesn't apply.
-Delegate by default, above all work a cheaper model can do or that would flood the main context with searches, logs, or files.
-Keep a task in the main session only when it needs back-and-forth with me, when its phases share much context,
-when it's quick and targeted, or when it's needed right away, and say which of these applies.
 Load the `delegating` skill before launching or replacing a subagent.
 
 ## Conversation history
