@@ -24,7 +24,6 @@
 set -euo pipefail
 
 readonly correct="Co-authored-by: Claude <model name> <noreply@anthropic.com>"
-readonly example="Co-authored-by: Claude Opus 5 <noreply@anthropic.com>"
 
 fail() {
     echo "commit-msg: $1" >&2
@@ -59,7 +58,7 @@ readonly loose_key='^[[:space:]]*Co[-_ ]?authored[-_ ]?by[[:space:]]*:'
 if grep -qiE "$loose_key" <<<"$message" && ! grep -qiE "$loose_key" <<<"$trailers"; then
     fail "the \`Co-authored-by:\` line is not in the trailer block; \
 put it in the last paragraph of the message, as
-    $example"
+    $correct"
 fi
 
 # `git merge`, `git revert` and `git commit --fixup`/`--squash` write these subjects
@@ -83,7 +82,7 @@ if [[ -z $claude_trailers ]]; then
     if [[ -n ${CLAUDECODE:-} ]] && ! generated_subject; then
         fail "the commit message has no \`Co-authored-by:\` trailer for Claude; \
 end the message with
-    $example"
+    $correct"
     fi
     exit 0
 fi
@@ -101,11 +100,9 @@ while IFS= read -r trailer; do
         if ! [[ $trailer == "Co-authored-by: "* ]]; then
             fail "the \`Co-authored-by:\` key is misspelled in \`$trailer\`; \
 \`authored\` and \`by\` are lowercase, and one space follows the colon:
-    $example"
+    $correct"
         fi
         fail "\`$trailer\` is not the expected trailer; it has to read
-    $correct
-for example
-    $example"
+    $correct"
     fi
 done <<<"$claude_trailers"
