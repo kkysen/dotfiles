@@ -36,7 +36,8 @@ For all monospace, non-wrapped prose in every project (commit messages, markdown
 - Backtick every file name, path, command, and program name, on a full pass including the subject line.
   Not a product/company name used as such ("on GitHub", "uses Homebrew").
 - Shell/env variables keep their sigil: `` `$PATH` ``.
-- Em dashes take no spaces: `word—word`.
+- Em dashes only in Markdown documents, with no spaces: `word—word`.
+  Commit messages and code comments take none (see "Code style").
 - Oxford comma: `a, b, and c`.
 
 PR descriptions and issue/PR comments don't get semantic line breaks, since GitHub renders every newline:
