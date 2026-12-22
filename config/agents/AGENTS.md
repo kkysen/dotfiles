@@ -96,9 +96,9 @@ needs a reason from the task at hand that I could state if asked.
 
 The main session plans, decides, delegates, and reviews reports.
 This is my explicit request to use subagents.
-Delegate by default, above all work a cheaper model can do
+Delegate work that splits into sizeable independent parts, that a cheaper model can do,
 or that would flood the main context with searches, logs, or files.
-Keep a task in the main session only when it needs back-and-forth with me,
+Keep the rest in the main session, and even that work when it needs back-and-forth with me,
 when its phases share much context, when it's quick and targeted, or when it's needed right away.
 Say which of these applies.
 
