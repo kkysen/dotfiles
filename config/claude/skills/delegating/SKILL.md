@@ -7,12 +7,14 @@ description: How to split work into subagents and write their prompts. Load it b
 
 ## Picking model and effort
 
-There is no default model or effort: choose what fits each task,
+There is no default model: choose what fits each task,
 and state the reason, specific to that task, in the prompt.
+Start Opus 5.6 at `low`; go higher only when `low` has fallen short on that kind of task.
 Never reuse the previous agent's pick because the task looks similar.
 Effort is its own choice, not a rider on the model's reason:
 pick the lowest level the task works at,
 and a higher one only for something in the task that the level below would get wrong.
+What the prompt already spells out is not such a thing.
 "It's the highest allowed without asking" is not a reason.
 Above Opus medium, ask the user first.
 Small, well-specified edits can go lighter, e.g. Sonnet.
